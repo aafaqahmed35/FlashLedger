@@ -68,7 +68,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UnbalancedJournalEntryException.class)
     public ProblemDetail handleUnbalancedJournal(UnbalancedJournalEntryException ex) {
         return buildProblem(
-                HttpStatus.UNPROCESSABLE_ENTITY,
+                HttpStatus.BAD_REQUEST,
                 "Unbalanced Journal Entry",
                 ex.getMessage(),
                 "unbalanced-journal-entry"

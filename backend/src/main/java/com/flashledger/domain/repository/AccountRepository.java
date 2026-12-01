@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface AccountRepository extends JpaRepository<Account, UUID> {
 
+    List<Account> findAllByOrderByOwnerIdAscAccountTypeAsc();
+
     List<Account> findByOwnerId(String ownerId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

@@ -34,6 +34,14 @@ public interface ReservationHoldRepository extends JpaRepository<ReservationHold
     )
     int markReleasedIfActive(@Param("holdId") UUID holdId);
 
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query(
+            value = "UPDATE reservation_holds SET status = 'CONFIRMED' "
+                    + "WHERE id = :holdId AND status = 'ACTIVE' AND expires_at > :now",
+            nativeQuery = true
+    )
+    int markConfirmedIfActiveAndUnexpired(@Param("holdId") UUID holdId, @Param("now") OffsetDateTime now);
+
     @Query(
             value = "SELECT * FROM reservation_holds WHERE status = 'ACTIVE' AND expires_at <= :now "
                     + "ORDER BY expires_at ASC LIMIT :batchSize FOR UPDATE SKIP LOCKED",
