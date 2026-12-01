@@ -110,6 +110,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return buildProblem(HttpStatus.BAD_REQUEST, "Invalid Request", ex.getMessage(), "invalid-request");
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    public ProblemDetail handleIllegalState(IllegalStateException ex) {
+        return buildProblem(HttpStatus.CONFLICT, "Invalid State Transition", ex.getMessage(), "invalid-state");
+    }
+
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpected(Exception ex) {
         return buildProblem(
